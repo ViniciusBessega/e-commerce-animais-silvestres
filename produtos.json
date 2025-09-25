@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "nome": "Tartaruga",
+        "descricao": "Começa comer pelo braço -> rabo -> cabeça",
+        "preco": 850.00,
+        "imagem": "tartaruga.jpg"
+    },
+    {
+        "id": 2, 
+        "nome": "Capivara",
+        "descricao": "Na compra de mais uma: Capivárias",
+        "preco": 300.00,
+        "imagem": "capivara.png"
+    },
+    {
+        "id": 3, 
+        "nome": "Mico-Leão-Dourado",
+        "descricao": "20 pila",
+        "preco": 20.00,
+        "imagem": "micoLeao.png"
+    },
+    {
+        "id": 4, 
+        "nome": "onça",
+        "descricao": "pintada",
+        "preco": 3320.00,
+        "imagem": "onca.jpg"
+    },
+    {
+        "id": 5, 
+        "nome": "Higor",
+        "descricao": "Morro do Dendê",
+        "preco": 120000.00,
+        "imagem": "cristue.jpg"
+    }
+]

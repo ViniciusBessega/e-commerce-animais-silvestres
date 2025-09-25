@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="#">Bem-vindo(a)!</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="nav-link disabled" aria-disabled="true" href="loja.html">Loja</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link disabled" aria-current="page" href="carrinho.html">Carrinho</a>
+                </li>
+              </ul>
+      
+              
+              <div class="d-flex gap-4">
+                <div class="d-flex gap-2 align-items-center">
+                  <label for="min-price" class="mb-0">Preço Mínimo:</label>
+                  <input type="number" id="min-price" placeholder="0" class="form-control">
+                  <label for="max-price" class="mb-0 ms-2">Preço Máximo:</label>
+                  <input type="number" id="max-price" placeholder="1000000" class="form-control ms-2">
+                </div>
+      
+                <div class="d-flex gap-2 align-items-center">
+                  <input type="text" id="search" placeholder="Pesquisar animais..." class="form-control">
+                </div>
+                  
+                <form class="d-flex" role="search">
+                  <a class="nav-link disabled" aria-current="page" href="index.html">Login</a>
+                </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+    <div class="container align-items-center">
+        <form id="cadastro-form">
+            <div class="col-4">
+                <label for="new-username" class="form-label">Novo Usuário:</label>
+                <input type="text" id="new-username" class="form-control" required>
+            </div>
+            <br>
+            <div class="col-4">
+                <label for="new-password" class="form-label">Nova Senha:</label>
+                <input type="password" id="new-password" class="form-control" required>
+            </div>
+            <br>
+            <div class="col-4">
+                <label for="confirm-password" class="form-label">Confirmar Senha:</label>
+                <input type="password" id="confirm-password" class="form-control" required><br>
+            </div>
+            <br>
+            <button type="button" class="btn btn-primary btn-lg" onclick="cadastrarUsuario()">Cadastrar</button>
+            <br>
+            <a href="index.html" class="btn btn-secondary btn-lg">Voltar para Login</a>
+        </form>
+    </div>
+
+<script>  
+    function cadastrarUsuario(){
+        const newUsername = document.getElementById('new-username').value;
+        const newPassword = document.getElementById('new-password').value;
+        const confirmPassword = document.getElementById('confirm-password').value;
+        const regex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+        if(newUsername === '' || newPassword === ''){
+            alert("Por favor, preencha todos os campos.");
+            return;
+        }
+
+        if (newPassword === newUsername) {
+            alert("A senha não pode ser igual ao nome de usuário.");
+            return false;
+        }
+        if (!regex.test(newPassword)) {
+            alert("A senha deve conter pelo menos 8 caracteres, uma letra maiúscula e um número.");
+            return false;
+        }
+        
+        if(newPassword !== confirmPassword) {
+            alert("As senhas não coincidem. Tente novamente.");
+            return;
+        }
+
+        if(localStorage.getItem(newUsername)){
+            alert('Nome da usuário já existe. Por favor, escolha outo nome.');
+        } else{
+            localStorage.setItem(newUsername, newPassword);
+
+            alert('Usuário cadastrado com sucesso! Redirecionando para a página de login...');
+            window.location.href = 'index.html'
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

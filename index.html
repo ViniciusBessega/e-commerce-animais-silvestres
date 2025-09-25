@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="#">Bem-vindo(a)!</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="nav-link disabled" aria-disabled="true" href="loja.html">Loja</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link disabled" aria-current="page" href="carrinho.html">Carrinho</a>
+                </li>
+              </ul>
+      
+              
+              <div class="d-flex gap-4">
+                <div class="d-flex gap-2 align-items-center">
+                  <label for="min-price" class="mb-0">Preço Mínimo:</label>
+                  <input type="number" id="min-price" placeholder="0" class="form-control">
+                  <label for="max-price" class="mb-0 ms-2">Preço Máximo:</label>
+                  <input type="number" id="max-price" placeholder="1000000" class="form-control ms-2">
+                </div>
+      
+                <div class="d-flex gap-2 align-items-center">
+                  <input type="text" id="search" placeholder="Pesquisar animais..." class="form-control">
+                </div>
+                  
+                <form class="d-flex" role="search">
+                  <a class="nav-link disabled" aria-current="page" href="index.html">Login</a>
+                </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </header>
+      
+    <div class="container align-items-center">
+        <h2>Login</h2>
+        <form id="login-form">
+            <div class="col-4">
+                <label for="username" class="form-label">Usuário:</label>
+                <input type="text" id="username" class="form-control" required>
+            </div>
+            <br>
+            <div class="col-4">
+                <label for="password" class="form-label">Senha:</label>
+                <input type="password" id="password" class="form-control" required>
+            </div>
+            <br>
+            <button type="button"  class="btn btn-primary btn-lg" onclick="verificarLogin()">Entrar</button>
+        </form>
+        <br>
+        <a href="cadastrar.html"  class="btn btn-secondary btn-lg">Cadastrar um novo usuário</a>
+    </div>
+    <script>
+        function verificarLogin(){
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+
+            fetch('usuarios.json')
+                .then(response => response.json())
+                .then(data =>{
+                    let usuarioValido = data.find(user => user.username === username && user.password === password);
+
+                    if(!usuarioValido){
+                        const senhaLocal = localStorage.getItem(username);
+                        if (senhaLocal === password){
+                            usuarioValido = true;
+                        }
+                    }
+
+                    if(usuarioValido){
+                        localStorage.setItem('usuario', username);
+                        window.location.href = 'loja.html';
+                    } else {alert ('Credenciais incorretas!')}
+                })
+                .catch(error => console.error('Erro ao carregar o arquivo JSON', error));
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

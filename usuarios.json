@@ -1,0 +1,22 @@
+[
+    {
+        "username": "admin",
+        "password": "admin"
+    },
+    {
+        "username": "luiz",
+        "password": "12345"
+    },
+    {
+        "username": "vini",
+        "password": "bessega"
+    },
+    {
+        "username": "user",
+        "password": "senha"
+    },
+    {
+        "username": "teste",
+        "password": "123abc"
+    }
+]
